@@ -3,13 +3,13 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCHbyJA-O4HE5tC6aUHJ3qGM2v0cuf3itA",
-  authDomain: "abituriyent-63ad6.firebaseapp.com",
-  projectId: "abituriyent-63ad6",
-  storageBucket: "abituriyent-63ad6.firebasestorage.app",
-  messagingSenderId: "158384393461",
-  appId: "1:158384393461:web:0a0f53d096d909902a89bc",
-  measurementId: "G-FK0SW1P5NQ"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 // Firebaseni ishga tushirish
