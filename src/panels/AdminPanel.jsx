@@ -48,7 +48,7 @@ function groupDaysToLabels(daysStr) {
   return keys.map((k) => WEEKDAYS.find((w) => w.value === k)?.label || k).join(', ') || daysStr;
 }
 
-export default function AdminPanel() {
+export default function AdminPanel({ onLogout }) {
   const [activeTab, setActiveTab] = useState('guruhlar');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -353,7 +353,14 @@ export default function AdminPanel() {
 
   return (
     <div className="card-panel card-panel-wide mt-4 sm:mt-6">
-      <BackLink />
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <BackLink />
+        {onLogout && (
+          <Button variant="ghost" size="sm" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={onLogout}>
+            Chiqish
+          </Button>
+        )}
+      </div>
       <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">Admin Panel</h2>
       <p className="text-slate-500 text-sm mb-6">Guruhlar, davomat, o'quvchilar va testlarni boshqarish</p>
 
